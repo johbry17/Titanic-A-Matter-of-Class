@@ -1,0 +1,109 @@
+﻿---
+title: "Titanic: A Matter of Class"
+subtitle: "What determined survival on the night the Titanic sank?"
+author: "Bryan C. Johns"
+date: last-modified
+---
+
+Of the 1,309 passengers aboard the Titanic, 500 survived. That's 38 percent — but the number conceals a staggering inequality. Women in first class survived at **97 percent**. Men in third class at **15 percent**. The gap isn't a curiosity; it's the whole story.
+
+This project applies the full binary classification workflow to that question: exploratory analysis, feature engineering, model comparison, hyperparameter tuning, and SHAP interpretation — using a tuned Random Forest that achieves a test ROC AUC of **0.904** on 262 held-out passengers.
+
+---
+
+## Key Findings
+
+::: {.callout-note appearance="minimal"}
+**Best model:** Random Forest (tuned) — Test ROC AUC = **0.904**, Test F1 = **0.794**, Test Accuracy = **0.847**
+:::
+
+**Sex was the overwhelming driver of survival.** Female passengers survived at 74 percent; male passengers at 19 percent. This is the "women and children first" protocol made measurable — and it shows up at the top of SHAP feature importance by a wide margin.
+
+**Class operated as the second axis.** First-class passengers survived at 63 percent; second class at 47 percent; third class at 24 percent. The interaction with sex is sharp: a first-class woman had a 97 percent survival rate. A third-class man had a 15 percent chance.
+
+**Engineered features mattered.** Extracting a passenger's title from their name captured the intersection of sex and social rank more precisely than either alone — `Mrs` and `Miss` above 70 percent survival, `Mr` below 20. Deck location (`has_cabin` flag) added signal beyond what class alone explained: passengers with recorded cabin numbers were on upper decks with better lifeboat access.
+
+**Family structure had a non-linear effect.** Solo travelers and very large families fared worst; small family units of two to four fared best. The model learned this non-linearity; a linear baseline cannot.
+
+**Tuning produced diminishing returns.** Hyperparameter search added only +0.0008 AUC above the out-of-box Random Forest, confirming the model was already well-suited to this dataset. The threshold search found the default 0.50 decision boundary already maximizes F1.
+
+---
+
+## Survival by Sex and Class
+
+The clearest single visualization is the survival rate heatmap by class and sex. The gradient is unambiguous.
+
+![Survival rates by sex and ticket class. Women in first class: 97%. Men in third class: 15%.](results/survival_sex_class.png){fig-alt="Heatmap showing survival rates by passenger class and sex" width="80%"}
+
+Women in all three classes survived at higher rates than men in any class. But class still mattered substantially within each sex: a first-class man survived at 37 percent; a third-class man at 15. Among women, first class 97 percent, third class 46.
+
+---
+
+## SHAP: What the Model Learned
+
+SHAP (SHapley Additive exPlanations) assigns each feature a contribution to each prediction, signed by direction. The beeswarm plot below shows the global picture across all 262 test passengers.
+
+![SHAP beeswarm: each point is one test passenger. Features ranked by mean |SHAP|. Red = high feature value; blue = low.](results/shap_summary.png){fig-alt="SHAP beeswarm plot showing global feature importance across all test passengers" width="90%"}
+
+Sex, title, and fare lead by substantial margins. The engineered `has_cabin` indicator and `deck` features appear in the top half — they add signal that class and fare alone don't capture. The non-linear family size signal makes the top ten.
+
+---
+
+## Approach
+
+**Data.** `titanic3.csv` from [Vanderbilt Biostatistics](http://biostat.mc.vanderbilt.edu/DataSets) / [Kaggle](https://www.kaggle.com/competitions/titanic): 1,309 passengers, 14 raw features. The target is `survived` (1 = survived, 0 = did not). Class balance: 38% positive.
+
+Two columns were excluded from the outset: `boat` (lifeboat assignment) and `body` (body recovery number). These are post-event records — including them would be leakage, not prediction.
+
+**Feature engineering** (applied before the split):
+
+| Feature | Construction |
+|---|---|
+| `title` | Extracted from name; grouped into Mr / Miss / Mrs / Master / Officer / Royalty |
+| `family_size` | `sibsp + parch + 1` |
+| `is_alone` | 1 when `family_size == 1` |
+| `deck` | First letter of cabin; `Unknown` when missing |
+| `has_cabin` | 1 if any cabin recorded |
+| `ticket_group_size` | Passengers sharing the same ticket number |
+
+**Preprocessing pipeline.** Numerical features: median imputation + StandardScaler. Categorical: mode imputation + one-hot encoding. The whole pipeline is wrapped in a scikit-learn `Pipeline` — preprocessing is re-fitted from scratch on each cross-validation fold, so no imputer or scaler sees held-out rows.
+
+**Model comparison.** Seven classifiers, identical stratified 5-fold cross-validation. ROC AUC as primary metric.
+
+| Model | CV AUC (mean ± std) |
+|---|---|
+| **Random Forest** | **0.857 ± 0.017** |
+| Gradient Boosting | 0.855 ± 0.009 |
+| XGBoost | 0.855 ± 0.011 |
+| Extra Trees | 0.850 ± 0.019 |
+| Logistic Regression | 0.848 ± 0.010 |
+| HistGradientBoosting | 0.841 ± 0.006 |
+| Decision Tree | 0.827 ± 0.010 |
+
+The top five models span only 0.012 AUC, which is consistent with a problem this well-structured. Logistic Regression's competitive performance confirms the core signal is largely linear (sex, class, fare); the ensemble gain comes from non-linear interactions.
+
+**Tuning.** `RandomizedSearchCV` over 50 iterations (Random Forest). CV AUC: 0.8567 → 0.8575. The out-of-box configuration was essentially already optimal.
+
+**Test evaluation.** The 20% hold-out (262 passengers, stratified) was sealed until final evaluation.
+
+---
+
+## Data and Limitations
+
+The dataset covers passengers, not crew. The `age` column is ~20% missing; `cabin` is ~77% missing (resolved to a deck-letter feature or an Unknown indicator). Both are imputed inside the pipeline at fit time — no information leaks from held-out rows.
+
+`ticket_group_size` is computed from the full dataset before splitting, introducing mild data leakage (test-set ticket frequencies inform training features). The practical impact is small — most tickets appear in the training partition regardless — but a stricter implementation would compute this from the training fold only.
+
+The model is not a simulation of the Titanic disaster. It identifies statistical patterns in survival; it cannot account for where passengers were on the ship, whether they knew the ship was sinking, or the allocation of lifeboats in real time.
+
+---
+
+## Notebooks
+
+The notebooks carry the full technical depth: every cell, every intermediate output, and the reasoning behind each decision.
+
+| | |
+|---|---|
+| [**EDA Notebook**](notebooks/01_eda.html) | Data audit, distributions, survival analysis, correlation, outlier inspection, feature engineering validation |
+| [**Modeling Notebook**](notebooks/02_modeling.html) | Pipeline construction, CV benchmark, tuning, confusion matrix, ROC/PR curves, threshold analysis, SHAP |
+| [**GitHub Repository**](https://github.com/johbry17/Titanic-A-Matter-of-Class) | Source code, data, serialized model, and documentation |

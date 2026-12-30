@@ -1,40 +1,48 @@
-# Titanic — A Matter of Class
+﻿# Titanic — A Matter of Class
 ### End-to-End Binary Classification | Survival Prediction
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)](https://www.python.org/)
-[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.4%2B-orange?logo=scikit-learn)](https://scikit-learn.org/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.3%2B-orange?logo=scikit-learn)](https://scikit-learn.org/)
 [![Pandas](https://img.shields.io/badge/pandas-2.x-150458?logo=pandas)](https://pandas.pydata.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE-CODE.md)
 
-A complete machine learning pipeline — from raw data through exploratory analysis, feature engineering, model comparison, hyperparameter tuning, threshold optimization, and SHAP-based interpretation — applied to the classic Titanic survival dataset.
+Of the 1,309 passengers aboard the Titanic, 500 survived — but survival was not evenly distributed. Women in first class survived at 97 percent. Men in third class at 15 percent.
 
----
-
-## Business Problem
-
-The sinking of the RMS Titanic on April 15, 1912 resulted in the deaths of over 1,500 people. Survival was not random: access to lifeboats, passenger class, age, and gender all played measurable roles in who lived and who died.
-
-While the Titanic is a historical case study, the underlying problem — **predicting an adverse binary outcome from structured demographic and contextual features** — maps directly onto real-world risk assessment and decision-support systems:
-
-| Domain | Analogous Task |
-|---|---|
-| Healthcare | Predicting patient readmission or ICU mortality |
-| Finance | Credit default scoring and fraud detection |
-| Insurance | Claim likelihood and risk tier assignment |
-| HR / People Analytics | Predicting employee attrition |
-
-This project treats the Titanic task as a realistic classification problem, applying the same rigorous methodology used in production ML workflows: proper cross-validation, metric-aware model selection, calibrated probability thresholds, and model explainability.
+This project works through the full binary classification workflow on the Titanic survival dataset: exploratory analysis, feature engineering, model comparison, hyperparameter tuning, and SHAP interpretation. A tuned Random Forest achieves a test ROC AUC of **0.904** and test accuracy of **0.847** on 262 held-out passengers.
 
 ---
 
-## Objectives
+## Published Report
 
-1. **Predict** which passengers survived using demographic and ticket features.
-2. **Compare** a diverse set of classifiers under consistent cross-validation conditions.
-3. **Tune** the best-performing model with a principled hyperparameter search.
-4. **Optimize** the classification threshold using precision–recall trade-off analysis.
-5. **Interpret** model predictions globally and locally using SHAP values.
-6. **Communicate** findings clearly for both technical and non-technical audiences.
+**[johbry17.github.io/Titanic-A-Matter-of-Class](https://johbry17.github.io/Titanic-A-Matter-of-Class/)**
+
+The Quarto report is the principal publication. For the full technical walkthrough:
+
+- [EDA Notebook](https://johbry17.github.io/Titanic-A-Matter-of-Class/notebooks/01_eda.html) — Dataset audit, distributions, survival analysis, feature engineering
+- [Modeling Notebook](https://johbry17.github.io/Titanic-A-Matter-of-Class/notebooks/02_modeling.html) — Pipeline, CV benchmark, tuning, threshold analysis, SHAP
+
+---
+
+## Results
+
+| Model | CV AUC (mean ± std) | Test AUC | Test Accuracy | Test F1 |
+|---|---|---|---|---|
+| **Random Forest (tuned)** | **0.858 ± 0.017** | **0.904** | **0.847** | **0.794** |
+| Gradient Boosting | 0.855 ± 0.009 | — | — | — |
+| XGBoost | 0.855 ± 0.011 | — | — | — |
+| Extra Trees | 0.850 ± 0.019 | — | — | — |
+| Logistic Regression (baseline) | 0.848 ± 0.010 | — | — | — |
+| HistGradientBoosting | 0.841 ± 0.006 | — | — | — |
+| Decision Tree | 0.827 ± 0.010 | — | — | — |
+
+**Key findings:**
+
+- **Sex** was the strongest predictor. Female passengers survived at ~74% vs ~19% for males.
+- **Passenger class** formed the second axis: 1st class 63%, 2nd 47%, 3rd 24%.
+- **Engineered features** (`title`, `has_cabin`, `deck`, `family_size`) improved on raw features throughout.
+- **Family size** showed a non-linear effect: solo travelers and very large families fared worst; families of 2–4 fared best.
+- **SHAP values** confirm sex, title, and fare as the dominant global contributors, with deck location and family structure adding meaningful signal.
+- Hyperparameter tuning produced a marginal +0.0008 AUC gain. The optimal decision threshold (0.50) is the default.
 
 ---
 
@@ -42,66 +50,58 @@ This project treats the Titanic task as a realistic classification problem, appl
 
 | Property | Detail |
 |---|---|
-| **Source** | [Kaggle — Titanic: Machine Learning from Disaster](https://www.kaggle.com/competitions/titanic) / `titanic3.csv` via Vanderbilt Biostatistics |
+| **Source** | [Vanderbilt Biostatistics](http://biostat.mc.vanderbilt.edu/DataSets) / [Kaggle — Titanic: Machine Learning from Disaster](https://www.kaggle.com/competitions/titanic) |
+| **File** | `data/titanic3.csv` |
 | **Observations** | 1,309 passengers |
-| **Target variable** | `survived` — `1` = Survived, `0` = Did not survive |
-| **Class balance** | ~38% positive (survived) / ~62% negative |
-
-### Features
-
-**Numerical**
-
-| Feature | Description |
-|---|---|
-| `age` | Passenger age in years |
-| `fare` | Ticket price (GBP) |
-| `sibsp` | Number of siblings / spouses aboard |
-| `parch` | Number of parents / children aboard |
-
-**Categorical**
-
-| Feature | Description |
-|---|---|
-| `pclass` | Ticket class — 1st, 2nd, or 3rd (ordinal proxy for socioeconomic status) |
-| `sex` | Passenger sex |
-| `embarked` | Port of embarkation — Cherbourg (C), Queenstown (Q), Southampton (S) |
-| `cabin` | Cabin number (high missingness; deck letter extracted as engineered feature) |
+| **Target** | `survived` — 1 = Survived, 0 = Did not survive |
+| **Class balance** | ~38% positive (survived) |
 
 ---
 
-## Project Structure
+## Repository Structure
 
 ```
 titanic-a-matter-of-class/
 │
-├── data/                        # Raw and processed data files
+├── data/
 │   └── titanic3.csv             # Source dataset (do not modify)
 │
-├── models/                      # Serialised trained models (.pkl / .joblib)
+├── docs/                        # Rendered Quarto site (GitHub Pages)
+│   ├── index.html               # Quarto publication
+│   └── notebooks/
+│       ├── 01_eda.html          # Rendered EDA notebook
+│       └── 02_modeling.html     # Rendered modeling notebook
 │
-├── notebooks/                   # Ordered Jupyter notebooks
-│   ├── 01_eda.ipynb             # Exploratory data analysis & visualisation
+├── models/
+│   └── titanic_random_forest_tuned.joblib  # Serialised final model
+│
+├── notebooks/
+│   ├── 01_eda.ipynb             # Exploratory data analysis
 │   └── 02_modeling.ipynb        # Full modelling pipeline
 │
+├── results/                     # Exported figures
+│
+├── scripts/
+│   ├── convert_notebooks.py     # nbconvert → themed HTML
+│   └── site.js                  # Copyright year + back-to-top
+│
 ├── src/                         # Reusable Python modules
-│   ├── pipeline.py              # Sklearn ColumnTransformer + Pipeline assembly
-│   ├── models.py                # Classifier definitions and hyperparameter grids
-│   ├── plots.py                 # Plotting helpers (ROC, confusion matrix, SHAP)
-│   └── utils.py                 # Cross-validation, metrics, threshold utilities
+│   ├── pipeline.py              # ColumnTransformer + Pipeline factory
+│   ├── models.py                # Classifier definitions
+│   ├── plots.py                 # Plotting helpers
+│   └── utils.py                 # CV, metrics, model persistence, I/O
 │
-├── results/                     # Exported figures, metric tables, and reports
+├── css/
+│   ├── observatory-light.scss   # Quarto site theme
+│   ├── _base.scss               # Shared theme components
+│   └── notebook-theme.css       # nbconvert HTML theme
 │
-├── README.md
-└── LICENSE
+├── index.qmd                    # Quarto report source
+├── _quarto.yml                  # Quarto configuration
+├── requirements.txt             # Python dependencies
+├── portfolio-page.md            # Portfolio page (for external migration)
+└── README.md
 ```
-
-**Folder purposes**
-
-- **`data/`** — Immutable raw data. All transformations happen in-memory via the pipeline; the source file is never overwritten.
-- **`models/`** — Persisted trained models for reproducibility and downstream use without retraining.
-- **`notebooks/`** — Narrative-first Jupyter notebooks that walk through EDA and modelling sequentially. Each notebook is self-contained and numbered to indicate execution order.
-- **`src/`** — Production-style Python modules that separate concerns: pipeline construction, model configuration, visualisation, and utility functions are each in their own file for testability and reuse.
-- **`results/`** — All output artefacts: confusion matrices, ROC curves, SHAP plots, and the final metrics comparison table.
 
 ---
 
@@ -111,151 +111,75 @@ titanic-a-matter-of-class/
 Raw Data
    │
    ▼
-Exploratory Data Analysis (EDA)
-   │  Univariate distributions, bivariate survival rates,
-   │  missing-value audit, correlation analysis
-   │
-   ▼
-Preprocessing
-   │  Imputation (median / mode / 'Unknown'), scaling (StandardScaler),
-   │  one-hot encoding (categorical), ordinal encoding (pclass)
+Exploratory Data Analysis
+   │  Distributions, survival rates by feature, missing-value audit,
+   │  correlation analysis, outlier inspection
    │
    ▼
 Feature Engineering
-   │  title extracted from name, deck from cabin, family_size = sibsp + parch + 1,
-   │  is_alone flag, fare_bin (pd.qcut), age_bin (pd.cut)
+   │  title (from name), deck (from cabin), family_size, is_alone,
+   │  has_cabin, ticket_group_size; leakage columns excluded
+   │
+   ▼
+Train / Test Split
+   │  80/20 stratified split; test set sealed for final evaluation only
    │
    ▼
 Cross-Validation Benchmark
-   │  Stratified 5-fold CV on all candidate models,
+   │  Stratified 5-fold CV on 7 candidate models;
    │  ROC AUC as primary selection criterion
    │
    ▼
-Model Comparison
-   │  Side-by-side metric table (accuracy, precision, recall, F1, AUC),
-   │  box plots of fold-level score variance
-   │
-   ▼
 Hyperparameter Tuning
-   │  RandomizedSearchCV on the best model(s);
-   │  nested CV for unbiased generalisation estimate
+   │  RandomizedSearchCV (50 iterations) on the best model
    │
    ▼
-Threshold Selection
-   │  Precision–Recall curve analysis;
-   │  threshold chosen to balance false-positive / false-negative cost
-   │
-   ▼
-Final Evaluation
-   │  Held-out test set: confusion matrix, classification report,
-   │  calibration curve, ROC curve
+Test-Set Evaluation
+   │  Confusion matrix, ROC curve, Precision-Recall curve,
+   │  threshold analysis, classification report
    │
    ▼
 Interpretation
-      Global: SHAP summary plot, mean |SHAP| feature importance
-      Local:  SHAP waterfall / force plots for individual predictions
+      SHAP summary (global) and waterfall plots (individual predictions)
 ```
 
 ---
 
-## Models Compared
+## Reproducing the Work
 
-| Model | Rationale |
-|---|---|
-| **Logistic Regression** | Interpretable linear baseline; well-calibrated probabilities; fast to train |
-| **Decision Tree** | Fully interpretable; reveals raw feature splits; prone to overfitting without pruning |
-| **Random Forest** | Ensemble of decorrelated trees; robust to noise; strong out-of-box performance |
-| **Extra Trees** | Greater randomisation than RF; lower variance; faster training |
-| **Gradient Boosting** | Sequential boosting; high accuracy on tabular data; sensitive to hyperparameters |
-| **HistGradientBoosting** | Scikit-learn's efficient histogram-based GBDT; handles missing values natively; preferred for larger datasets |
-| **XGBoost** *(optional)* | Industry-standard GBDT; additional regularisation terms; excellent benchmark reference |
+**Requirements:** Python 3.10+, conda (recommended), [Quarto](https://quarto.org/) for rendering the report.
 
-All models are wrapped in the same `sklearn.pipeline.Pipeline` to prevent data leakage — preprocessing is fit only on training folds.
+```bash
+# Clone the repository
+git clone https://github.com/johbry17/Titanic-A-Matter-of-Class.git
+cd Titanic-A-Matter-of-Class
 
----
+# Create environment and install dependencies
+conda create -n dev python=3.10
+conda activate dev
+pip install -r requirements.txt
 
-## Evaluation Metrics
+# Run the notebooks (in order)
+jupyter lab notebooks/01_eda.ipynb
+jupyter lab notebooks/02_modeling.ipynb
 
-| Metric | Formula | When it matters |
-|---|---|---|
-| **Accuracy** | (TP + TN) / N | Useful only when classes are balanced; misleading otherwise |
-| **Precision** | TP / (TP + FP) | Critical when false positives are costly (e.g., flagging a healthy patient as at-risk) |
-| **Recall (Sensitivity)** | TP / (TP + FN) | Critical when false negatives are costly (e.g., missing a survivor who needed rescue) |
-| **F1-score** | 2 × (P × R) / (P + R) | Balanced metric for imbalanced classes; combines precision and recall |
-| **ROC AUC** | Area under the ROC curve | Primary model-selection metric; threshold-independent measure of separability |
+# Convert notebooks to HTML (from project root)
+python scripts/convert_notebooks.py
 
-**Primary selection criterion:** ROC AUC under stratified 5-fold cross-validation.  
-**Secondary criterion:** F1-score on the positive class (survived = 1), tuned via threshold selection.
+# Render the Quarto publication
+quarto render
+```
+
+The serialised model (`models/titanic_random_forest_tuned.joblib`) is included for downstream use without retraining.
 
 ---
 
-## Visualizations
+## Limitations
 
-The following plots are produced by `src/plots.py` and saved to `results/`:
-
-| Plot | Purpose |
-|---|---|
-| Survival rate by `pclass` | Reveals socioeconomic stratification in survival |
-| Survival rate by `sex` | Quantifies the "women and children first" effect |
-| Age distribution by survival | Identifies age-related survival patterns |
-| Fare distribution (log scale) | Shows ticket price as a socioeconomic proxy |
-| Missing-value heatmap | Guides imputation strategy |
-| Correlation matrix | Detects multicollinearity among numerical features |
-| Engineered feature distributions | Validates `title`, `deck`, `family_size`, `is_alone` |
-| Cross-validation score boxplots | Compares model stability across folds |
-| ROC curves (all models) | Overlaid AUC comparison |
-| Precision–Recall curve | Threshold selection for the tuned model |
-| Confusion matrix (final model) | Breakdown of TP / TN / FP / FN on the test set |
-| Calibration curve | Assesses probability reliability |
-| SHAP summary plot | Global feature importance ranked by mean \|SHAP\| |
-| SHAP beeswarm plot | Feature value direction and magnitude across all predictions |
-| SHAP waterfall / force plot | Local explanation for individual predictions |
-
----
-
-## Results
-
-> Results will be populated after training is complete.
-
-| Model | CV AUC (mean ± std) | Test Accuracy | Test F1 | Test AUC |
-|---|---|---|---|---|
-| Logistic Regression | — | — | — | — |
-| Decision Tree | — | — | — | — |
-| Random Forest | — | — | — | — |
-| Extra Trees | — | — | — | — |
-| Gradient Boosting | — | — | — | — |
-| HistGradientBoosting | — | — | — | — |
-| XGBoost | — | — | — | — |
-| **Best Tuned Model** | — | — | — | — |
-
-*Confusion matrix, ROC curve, and SHAP plots for the final model are saved in `results/`.*
-
----
-
-## Key Takeaways
-
-> To be updated upon project completion.
-
-- **[Placeholder]** Which features proved most predictive, and how do they align with historical accounts?
-- **[Placeholder]** Did ensemble methods outperform logistic regression, and by how much?
-- **[Placeholder]** What threshold maximised F1, and what does that imply about the cost trade-off?
-- **[Placeholder]** Which passenger profiles were most and least accurately classified?
-- **[Placeholder]** What do SHAP values reveal about model reasoning vs. domain intuition?
-
----
-
-## Future Improvements
-
-1. **Stacking ensemble** — Combine the top 3 models using a meta-learner (e.g., logistic regression) to further reduce variance.
-2. **Cabin feature recovery** — Apply NLP-based string matching or probabilistic imputation to recover more information from the heavily missing `cabin` column.
-3. **Name-based feature engineering** — Extract family group survival rates using shared surnames (family survival encoding).
-4. **Ticket prefix engineering** — Parse ticket number prefixes as additional socioeconomic signals.
-5. **Probability calibration** — Apply Platt scaling or isotonic regression to improve the reliability of predicted probabilities for downstream decision systems.
-6. **Automated feature selection** — Use RFECV or SHAP-based feature pruning to identify the minimal high-signal feature set.
-7. **Optuna hyperparameter optimisation** — Replace `RandomizedSearchCV` with Optuna for more efficient Bayesian search over larger hyperparameter spaces.
-8. **Fairness audit** — Measure and report performance disparities across demographic subgroups (sex, pclass) using fairness metrics.
-9. **MLflow experiment tracking** — Log all runs, parameters, and metrics to MLflow for reproducibility and audit trail.
-10. **Containerised reproducibility** — Package the full pipeline in a Docker container with a pinned `requirements.txt` to guarantee bit-for-bit reproducibility.
+- The dataset covers passengers only, not crew.
+- `age` is ~20% missing; `cabin` is ~77% missing. Both are imputed inside the pipeline.
+- `ticket_group_size` is computed from the full dataset before splitting, introducing mild data leakage. The practical impact is small but noted.
+- The model identifies statistical patterns; it cannot account for factors unmeasured in the data (deck location at time of impact, awareness of the sinking, lifeboat proximity).
 
 ---
 
@@ -264,23 +188,28 @@ The following plots are produced by `src/plots.py` and saved to `results/`:
 | Tool | Role |
 |---|---|
 | **Python 3.10+** | Core language |
-| **pandas** | Data loading, wrangling, and feature engineering |
-| **NumPy** | Numerical operations and array manipulation |
-| **Matplotlib** | Low-level plotting and figure customisation |
-| **Seaborn** | Statistical visualisation (distributions, heatmaps) |
-| **scikit-learn** | Pipelines, preprocessing, cross-validation, all baseline models |
-| **SHAP** | Model explainability — global and local feature attribution |
-| **XGBoost** *(optional)* | Gradient-boosted trees benchmark |
-| **Jupyter** | Interactive development and narrative notebooks |
+| **pandas / NumPy** | Data manipulation and feature engineering |
+| **scikit-learn** | Pipelines, preprocessing, CV, all models |
+| **XGBoost** | Additional GBDT benchmark |
+| **SHAP** | Model interpretability |
+| **Matplotlib / seaborn** | Visualization |
+| **Jupyter** | Interactive development |
+| **Quarto** | Report and site publication |
+| **nbconvert** | Notebook → standalone HTML |
 
 ---
 
-## About This Project
+## License
 
-This project was built as a portfolio piece demonstrating end-to-end machine learning competency on structured tabular data. The emphasis is on **process rigour** — proper train/test isolation, no data leakage, metric-appropriate model selection, and explainable predictions — rather than chasing benchmark leaderboard scores.
+Original written content, documentation, and visualizations are licensed under [CC BY 4.0](LICENSE.md). Source code is licensed separately under the [MIT License](LICENSE-CODE.md).
 
-The Titanic dataset is deliberately simple enough to understand completely, yet rich enough to exercise the full ML workflow: missing data, class imbalance, mixed feature types, and the need to communicate probabilistic predictions to non-technical stakeholders.
+Third-party data and materials are subject to their respective licenses and terms of use.
 
-**Skills demonstrated:** Data cleaning · Feature engineering · Sklearn pipelines · Model comparison · Hyperparameter tuning · Threshold optimisation · SHAP explainability · Technical writing
+## Author
 
-<!-- https://www.kaggle.com/datasets/vinicius150987/titanic3 -->
+Bryan Johns, January 2027  
+[bryan.johns@informedwanderer.com](mailto:bryan.johns@informedwanderer.com) | [LinkedIn](https://www.linkedin.com/in/b-johns/) | [GitHub](https://github.com/johbry17) | [Portfolio](https://informedwanderer.com)  
+— Fluent in Data. Fluent in Human.
+
+<!-- Data source: http://biostat.mc.vanderbilt.edu/DataSets — titanic3 -->
+<!-- Kaggle: https://www.kaggle.com/competitions/titanic -->

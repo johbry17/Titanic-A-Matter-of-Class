@@ -1,0 +1,55 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+  resources:
+    - scripts/site.js
+    - results/
+  post-render: python scripts/convert_notebooks.py
+
+website:
+  title: "Titanic: A Matter of Class"
+  description: "Binary classification on the Titanic survival dataset — exploratory analysis, model comparison, SHAP interpretation."
+  site-url: "https://johbry17.github.io/Titanic-A-Matter-of-Class/"
+  open-graph: true
+  back-to-top-navigation: true
+  navbar:
+    left:
+      - text: Home
+        href: index.qmd
+    right:
+      - text: "EDA Notebook"
+        href: notebooks/01_eda.html
+      - text: "Modeling Notebook"
+        href: notebooks/02_modeling.html
+      - icon: github
+        href: https://github.com/johbry17/Titanic-A-Matter-of-Class
+  page-footer:
+    left: "Data: <em>titanic3</em> · Vanderbilt Biostatistics / Kaggle"
+    center: "© <span id='copyright-year'>2026</span> Bryan C. Johns"
+    right:
+      - text: Portfolio
+        href: https://informedwanderer.com
+      - text: LinkedIn
+        href: https://www.linkedin.com/in/b-johns/
+      - text: GitHub
+        href: https://github.com/johbry17
+
+format:
+  html:
+    author-meta: "Bryan C. Johns"
+    theme: [cosmo, css/observatory-light.scss]
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    code-tools: false
+    smooth-scroll: true
+    include-after-body:
+      - text: |
+          <script src="scripts/site.js"></script>
+
+execute:
+  warning: false
+  message: false
