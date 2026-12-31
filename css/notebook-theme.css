@@ -15,6 +15,7 @@
   --obs-border:   #dde1e7;
   --obs-steel:    #3a4a5e;
   --obs-link:     #1e52a0;
+  --obs-link-hover: #4a75b8;
 }
 
 /* ── Page base ────────────────────────────────────────────────────────────── */
@@ -78,7 +79,7 @@ a {
 }
 
 a:hover {
-  color: #3a6bbf;
+  color: var(--obs-link-hover);
 }
 
 hr {
@@ -292,7 +293,7 @@ pre code {
   margin-bottom: 1.5rem;
 }
 
-/* ── Back link header ─────────────────────────────────────────────────────── */
+/* ── Notebook site header ────────────────────────────────────────────────── */
 .nb-site-header {
   background: var(--obs-charcoal);
   border-bottom: 2px solid var(--obs-cobalt);
@@ -302,7 +303,19 @@ pre code {
   z-index: 100;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1.5rem;
+}
+
+.nb-header-left,
+.nb-header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nb-header-right {
+  margin-left: auto;
 }
 
 .nb-site-header a {
@@ -316,6 +329,17 @@ pre code {
 
 .nb-site-header a:hover {
   color: #fff;
+}
+
+.nb-github-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.nb-github-link svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  display: block;
 }
 
 .nb-site-header .nb-site-title {
@@ -336,11 +360,16 @@ pre code {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem;
+  opacity: 0.65;
 }
 
 .nb-site-footer a {
   color: var(--obs-link);
   text-decoration: underline;
+}
+
+.nb-site-footer a:hover {
+  color: var(--obs-link-hover);
 }
 
 /* ── Responsive ───────────────────────────────────────────────────────────── */
@@ -354,8 +383,17 @@ pre code {
 
   .nb-site-header {
     padding: 0.5rem 1rem;
+    gap: 1rem;
+  }
+
+  .nb-header-left,
+  .nb-header-right {
+    gap: 0.75rem;
+  }
+
+  .nb-header-right {
     flex-wrap: wrap;
-    gap: 0.5rem;
+    justify-content: flex-end;
   }
 
   .nb-site-footer {

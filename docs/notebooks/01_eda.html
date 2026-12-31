@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>01_eda</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>Notebook</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7509,6 +7509,7 @@ a.anchor-link {
   }
 </style>
 <!-- End of mermaid configuration -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
 /*
  * notebook-theme.css
@@ -7527,6 +7528,7 @@ a.anchor-link {
   --obs-border:   #dde1e7;
   --obs-steel:    #3a4a5e;
   --obs-link:     #1e52a0;
+  --obs-link-hover: #4a75b8;
 }
 
 /* ── Page base ────────────────────────────────────────────────────────────── */
@@ -7590,7 +7592,7 @@ a {
 }
 
 a:hover {
-  color: #3a6bbf;
+  color: var(--obs-link-hover);
 }
 
 hr {
@@ -7804,7 +7806,7 @@ pre code {
   margin-bottom: 1.5rem;
 }
 
-/* ── Back link header ─────────────────────────────────────────────────────── */
+/* ── Notebook site header ────────────────────────────────────────────────── */
 .nb-site-header {
   background: var(--obs-charcoal);
   border-bottom: 2px solid var(--obs-cobalt);
@@ -7814,7 +7816,19 @@ pre code {
   z-index: 100;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1.5rem;
+}
+
+.nb-header-left,
+.nb-header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nb-header-right {
+  margin-left: auto;
 }
 
 .nb-site-header a {
@@ -7828,6 +7842,17 @@ pre code {
 
 .nb-site-header a:hover {
   color: #fff;
+}
+
+.nb-github-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.nb-github-link svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  display: block;
 }
 
 .nb-site-header .nb-site-title {
@@ -7848,11 +7873,16 @@ pre code {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem;
+  opacity: 0.65;
 }
 
 .nb-site-footer a {
   color: var(--obs-link);
   text-decoration: underline;
+}
+
+.nb-site-footer a:hover {
+  color: var(--obs-link-hover);
 }
 
 /* ── Responsive ───────────────────────────────────────────────────────────── */
@@ -7866,8 +7896,17 @@ pre code {
 
   .nb-site-header {
     padding: 0.5rem 1rem;
+    gap: 1rem;
+  }
+
+  .nb-header-left,
+  .nb-header-right {
+    gap: 0.75rem;
+  }
+
+  .nb-header-right {
     flex-wrap: wrap;
-    gap: 0.5rem;
+    justify-content: flex-end;
   }
 
   .nb-site-footer {
@@ -7886,10 +7925,24 @@ pre code {
 </style>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
-<div class="nb-site-header">
-  <span class="nb-site-title">Titanic: A Matter of Class</span>
-  <span class="nb-nav-links"><a href="../index.html">Home</a> &nbsp;·&nbsp; <a href="02_modeling.html">Modeling Notebook →</a></span>
-</div>
+
+<header class="nb-site-header">
+    <span class="nb-site-title">Titanic: A Matter of Class</span>
+    <div class="nb-header-left">
+        <a href="../index.html">Home</a>
+    </div>
+
+    <nav class="nb-header-right" aria-label="Notebook navigation">
+        <a href="02_modeling.html">Modeling Notebook →</a>
+        <a href="https://github.com/johbry17/Titanic-A-Matter-of-Class"
+           class="nb-github-link"
+           aria-label="GitHub repository"
+           title="GitHub repository">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+        </a>
+    </nav>
+</header>
+
 
 <main>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c6cbca72">
@@ -10181,17 +10234,22 @@ Passengers with fare &gt; £262.38:
 </div>
 </main>
 
-<div class="nb-site-footer">
-  <span>Data: <em>titanic3</em> · Vanderbilt Biostatistics / Kaggle</span>
-  <span>
-    &copy; <span id="nb-year"></span> Bryan C. Johns &nbsp;·&nbsp;
-    <a href="https://informedwanderer.com">Portfolio</a> &nbsp;·&nbsp;
-    <a href="https://github.com/johbry17/Titanic-A-Matter-of-Class">GitHub</a>
-  </span>
-</div>
+
+<footer class="nb-site-footer">
+    <span>Data: <em>titanic3</em> · Vanderbilt Biostatistics / Kaggle</span>
+    <span>
+        © <span id="current-year"></span> Bryan C. Johns
+    </span>
+    <span>
+        <a href="https://informedwanderer.com">Portfolio</a> &nbsp;·&nbsp;
+        <a href="https://github.com/johbry17/Titanic-A-Matter-of-Class">GitHub</a>
+    </span>
+</footer>
+
 <script>
-  var el = document.getElementById("nb-year");
-  if (el) el.textContent = new Date().getFullYear();
+    document.getElementById("current-year").textContent =
+        new Date().getFullYear();
 </script>
+
 </body>
 </html>
