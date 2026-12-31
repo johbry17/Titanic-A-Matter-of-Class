@@ -5,6 +5,10 @@ author: "Bryan C. Johns"
 date: last-modified
 ---
 
+::: {.callout-note appearance="minimal" icon="false"}
+**Editor’s Note** [In Review]{.badge .rounded-pill style="background-color: #fef3c7; color: #92400e; border: 1px solid #f59e0b;"} — This analysis is nearing completion and undergoing final copy and visual checks. Data and takeaways are subject to minor updates.
+:::
+
 Of the 1,309 passengers aboard the Titanic, 500 survived. That's 38 percent — but the number conceals a staggering inequality. Women in first class survived at **97 percent**. Men in third class at **15 percent**. The gap isn't a curiosity; it's the whole story.
 
 This project applies the full binary classification workflow to that question: exploratory analysis, feature engineering, model comparison, hyperparameter tuning, and SHAP interpretation — using a tuned Random Forest that achieves a test ROC AUC of **0.904** on 262 held-out passengers.

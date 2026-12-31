@@ -1,10 +1,7 @@
 ﻿# Titanic — A Matter of Class
 ### End-to-End Binary Classification | Survival Prediction
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)](https://www.python.org/)
-[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.3%2B-orange?logo=scikit-learn)](https://scikit-learn.org/)
-[![Pandas](https://img.shields.io/badge/pandas-2.x-150458?logo=pandas)](https://pandas.pydata.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE-CODE.md)
+![Status](https://img.shields.io/badge/status-in_review-teal)
 
 Of the 1,309 passengers aboard the Titanic, 500 survived — but survival was not evenly distributed. Women in first class survived at 97 percent. Men in third class at 15 percent.
 
