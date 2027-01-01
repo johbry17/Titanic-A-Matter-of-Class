@@ -2,7 +2,15 @@
 title: "Titanic: A Matter of Class"
 subtitle: "What determined survival on the night the Titanic sank?"
 author: "Bryan C. Johns"
-date: last-modified
+date: "January 2027"
+date-format: "MMMM YYYY"
+format:
+  html:
+    include-before-body:
+      text: |
+        <div style="text-align: center; margin-bottom: 1.5rem; border-radius: 8px; overflow: hidden;">
+          <img src="images/titanic_hero_alt.png" alt="A dramatic cutaway of the RMS Titanic reveals illuminated passenger decks and silhouettes, visualizing the hidden social hierarchy and passenger characteristics behind a machine-learning classification problem." style="max-width: 100%; height: auto;">
+        </div>
 ---
 
 ::: {.callout-note appearance="minimal" icon="false"}

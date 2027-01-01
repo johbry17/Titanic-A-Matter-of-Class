@@ -3,9 +3,24 @@
 
 ![Status](https://img.shields.io/badge/status-in_review-teal)
 
-Of the 1,309 passengers aboard the Titanic, 500 survived — but survival was not evenly distributed. Women in first class survived at 97 percent. Men in third class at 15 percent.
+🔗 [Read the full report](https://johbry17.github.io/Titanic-A-Matter-of-Class/)
+
+The Vanderbilt dataset contains 1,309 Titanic passenger records, of which 500 are recorded as survivors. But survival was not evenly distributed. Women in first class survived at 97 percent. Men in third class at 15 percent.
 
 This project works through the full binary classification workflow on the Titanic survival dataset: exploratory analysis, feature engineering, model comparison, hyperparameter tuning, and SHAP interpretation. A tuned Random Forest achieves a test ROC AUC of **0.904** and test accuracy of **0.847** on 262 held-out passengers.
+
+## Contents
+
+- [Published Report](#published-report)
+- [Results](#results)
+- [Dataset](#dataset)
+- [Repository Structure](#repository-structure)
+- [Methodology](#methodology)
+- [Reproducing the Work](#reproducing-the-work)
+- [Limitations](#limitations)
+- [Technologies](#technologies)
+- [License](#license)
+- [Author](#author)
 
 ---
 
@@ -197,6 +212,8 @@ The serialised model (`models/titanic_random_forest_tuned.joblib`) is included f
 ---
 
 ## License
+
+Data obtained from Vanderbilt University Department of Biostatistics, courtesy of the department.
 
 Original written content, documentation, and visualizations are licensed under [CC BY 4.0](LICENSE.md). Source code is licensed separately under the [MIT License](LICENSE-CODE.md).
 

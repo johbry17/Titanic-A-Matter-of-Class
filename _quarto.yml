@@ -6,18 +6,25 @@ project:
   resources:
     - scripts/site.js
     - results/
-  post-render: python scripts/convert_notebooks.py
+    - images/titanic_hero_alt.png
+  post-render:
+    - python scripts/convert_notebooks.py
+    - python scripts/fix_index.py
 
 website:
   title: "Titanic: A Matter of Class"
-  description: "Binary classification on the Titanic survival dataset — exploratory analysis, model comparison, SHAP interpretation."
+  description: "A machine learning analysis of Titanic passenger survival, examining how sex, passenger class, fare, and family structure shaped survival probabilities."
   site-url: "https://johbry17.github.io/Titanic-A-Matter-of-Class/"
-  open-graph: true
+  favicon: images/favicon.ico
+  open-graph:
+    image: "/images/titanic-open-graph-alt.png"
+    image-alt: "A dramatic cutaway of the RMS Titanic reveals illuminated passenger decks and silhouettes, visualizing the hidden social hierarchy and passenger characteristics behind a machine-learning classification problem."
+  twitter-card:
+    image: "/images/titanic-open-graph-alt.png"
+    image-alt: "A dramatic cutaway of the RMS Titanic reveals illuminated passenger decks and silhouettes, visualizing the hidden social hierarchy and passenger characteristics behind a machine-learning classification problem."
+    card-style: summary_large_image
   back-to-top-navigation: true
   navbar:
-    left:
-      - text: Home
-        href: index.qmd
     right:
       - text: "EDA Notebook"
         href: notebooks/01_eda.html
@@ -26,14 +33,14 @@ website:
       - icon: github
         href: https://github.com/johbry17/Titanic-A-Matter-of-Class
   page-footer:
-    left: "Data: <em>titanic3</em> · Vanderbilt Biostatistics / Kaggle"
+    left: "Data: *titanic3* · Vanderbilt University Department of Biostatistics"
     center: "© <span id='copyright-year'>2026</span> Bryan C. Johns"
     right:
-      - text: Portfolio
+      - text: "{{< fa laptop-code >}} Portfolio"
         href: https://informedwanderer.com
-      - text: LinkedIn
+      - text: "{{< fa brands linkedin >}} LinkedIn"
         href: https://www.linkedin.com/in/b-johns/
-      - text: GitHub
+      - text: "{{< fa brands github >}} GitHub"
         href: https://github.com/johbry17
 
 format:
